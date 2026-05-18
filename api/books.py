@@ -10,6 +10,7 @@ from services.book_service import (
     create_book_service,
     delete_book_service,
 )
+from auth.dependencies import get_current_user
 
 router = APIRouter()
 
@@ -22,6 +23,7 @@ async def read_books(
     limit: int = Query(default=10, ge=1, le=100),
     offset: int = Query(default=0, ge=0),
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     return await get_all_books_service(
         db=db,
@@ -37,6 +39,7 @@ async def read_books(
 async def read_book(
     book_id: UUID,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     return await get_book_service(db, book_id)
 
@@ -45,6 +48,7 @@ async def read_book(
 async def create_new_book(
     book: BookCreate,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     return await create_book_service(db, book)
 
@@ -53,6 +57,7 @@ async def create_new_book(
 async def delete_existing_book(
     book_id: UUID,
     db: AsyncSession = Depends(get_db),
+    current_user: dict = Depends(get_current_user),
 ):
     await delete_book_service(db, book_id)
     return None

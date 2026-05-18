@@ -1,19 +1,19 @@
 services:
   db:
     image: postgres:16
-    container_name: library_postgres
+    container_name: library_postgres_lab6
     environment:
       POSTGRES_DB: library_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5433:5432"
+      - "5435:5432"
     volumes:
-      - library_postgres_data:/var/lib/postgresql/data
+      - library_postgres_data_lab6:/var/lib/postgresql/data
 
   api:
     build: .
-    container_name: library_api
+    container_name: library_api_lab6
     depends_on:
       - db
     env_file:
@@ -24,4 +24,4 @@ services:
       - .:/app
 
 volumes:
-  library_postgres_data:
+  library_postgres_data_lab6:
